@@ -1,3 +1,30 @@
+## hrp3のバージョン
+
+```
+// エミュレーター用includeファイル
+INCLUDE("app_common.cfg");
+
+#include "app.h"
+
+DOMAIN(TDOM_APP) {
+CRE_TSK( MAIN_TASK,
+  { TA_ACT,  0, main_task,   MAIN_PRIORITY,   STACK_SIZE, NULL } ); // <1> CRE_TSK: CREATE_TASK静的にタスクの準備をしておく
+CRE_TSK( TRACER_TASK,
+  { TA_NULL,  0, tracer_task, TRACER_PRIORITY, STACK_SIZE, NULL }); // <2>
+
+CRE_CYC( TRACER_CYC,
+  { TA_NULL, { TNFY_ACTTSK, TRACER_TASK}, 50*1000, 1*1000}); // <3> CREATE_CYCLE: 周期ハンドラ
+}
+
+//　時間指定 50 x 1000 μsec = 50 msec  
+
+ATT_MOD("app.o");
+ATT_MOD("util.o");
+ATT_MOD("Tracer.o");
+```
+
+
+## 旧バージョン hrp2
 [公式が参考になる](https://dev.toppers.jp/trac_user/ev3pf/wiki/FAQ)
 記入例
 ```
